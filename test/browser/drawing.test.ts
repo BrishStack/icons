@@ -105,7 +105,7 @@ test.each(names)('%s fits the grid, its keyline and the spacing', async (name) =
   for (const side of ['left', 'top', 'right', 'bottom'] as const) {
     expect(Math.abs(solid[side] - line[side]), `fill and stroke reach the same ${side}`).toBeLessThanOrEqual(1.1);
   }
-  // Lettering cannot keep the spacing at all, and other logos have less of their own.
-  if (name === 'brand-amex') return;
+  // Amex's letters and Nagad's petals are as close as in the logo itself; other logos have less space too.
+  if (name === 'brand-amex' || name === 'brand-nagad') return;
   expect(smallestGap(getIcon(name)!), 'space between parts').toBeGreaterThanOrEqual(isLogo(name) ? 0.6 : 1.72);
 });

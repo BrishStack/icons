@@ -17,7 +17,8 @@ Every logo is in one colour, which follows the text, is scaled to match the othe
 
 - **Fill** is the logo's own solid shape. Logos made of thin lines have a solid version that we made: `figma`,
   `instagram`, `threads`, `whatsapp`, `wordpress` and `x`. `visa` is set in a card, and `reddit` is the head only.
-- **Stroke** is our own line drawing of the logo. It is not an official version.
+- **Stroke** is our own line drawing of the logo, sometimes with solid parts taken from it. It is not an official
+  version.
 
 Many owners do not allow their logo to be redrawn or recoloured. Where that matters, use fill in black or
 white, or the owner's own file. Where the table says "only", lettering or small details are left out, because
