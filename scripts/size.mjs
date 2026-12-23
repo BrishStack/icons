@@ -14,6 +14,7 @@ const cases = {
   'one JSX icon': "import { TrashIcon } from './dist/jsx/index.js'; console.log(TrashIcon);",
   element: "import './dist/element.js';",
   'element-all': "import './dist/element-all.js';",
+  bundle: "import './dist/bundle.js';",
 };
 let failed = false;
 

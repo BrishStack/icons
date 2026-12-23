@@ -21,8 +21,16 @@ async function painted(name: string, variant: 'stroke' | 'fill') {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = PIXELS;
   const context = canvas.getContext('2d', { willReadFrequently: true })!;
-  context.drawImage(image, 0, 0);
-  const { data } = context.getImageData(0, 0, PIXELS, PIXELS);
+  let data = new Uint8ClampedArray();
+  let ink = 0;
+  // A busy WebKit sometimes draws nothing the first time.
+  for (let attempt = 0; attempt < 5 && ink === 0; attempt++) {
+    if (attempt) await new Promise((resolve) => setTimeout(resolve, 50));
+    context.drawImage(image, 0, 0);
+    data = context.getImageData(0, 0, PIXELS, PIXELS).data;
+    for (let i = 3; i < data.length; i += 4) if (data[i]! >= 128) ink++;
+  }
+  expect(ink, `${name} ${variant} paints something`).toBeGreaterThan(0);
   let [left, top, right, bottom] = [PIXELS, PIXELS, 0, 0];
   for (let i = 0; i < PIXELS * PIXELS; i++) {
     if (data[i * 4 + 3]! < 128) continue;
@@ -31,7 +39,7 @@ async function painted(name: string, variant: 'stroke' | 'fill') {
     [right, bottom] = [Math.max(right, x + 1), Math.max(bottom, y + 1)];
   }
   const unit = (pixels: number) => (pixels * 24) / PIXELS;
-  return { left: unit(left), top: unit(top), right: unit(right), bottom: unit(bottom) };
+  return { left: unit(left), top: unit(top), right: unit(right), bottom: unit(bottom), ink };
 }
 
 /** The smallest space between separate parts of the stroke drawing. */
@@ -88,6 +96,11 @@ test.each(names)('%s fits the grid, its keyline and the spacing', async (name) =
     const short = [width - (right - left), height - (bottom - top)].sort((a, b) => a - b);
     expect(short[0], 'fills its keyline in one direction').toBeLessThanOrEqual(0.65);
     expect(short[1], 'nearly fills it in the other').toBeLessThanOrEqual(3);
+  }
+  const [line, solid] = [await painted(name, 'stroke'), await painted(name, 'fill')];
+  expect(solid.ink, 'fill is heavier than stroke').toBeGreaterThan(line.ink);
+  for (const side of ['left', 'top', 'right', 'bottom'] as const) {
+    expect(Math.abs(solid[side] - line[side]), `fill and stroke reach the same ${side}`).toBeLessThanOrEqual(1.1);
   }
   expect(smallestGap(getIcon(name)!), 'space between parts').toBeGreaterThanOrEqual(1.72);
 });

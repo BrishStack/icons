@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 
 const sets = JSON.parse(readFileSync(new URL('../icons.json', import.meta.url), 'utf8'));
@@ -16,4 +16,9 @@ test('every name can be a file, a sprite id and an export', () => {
     // `trash-fill` is the sprite's id for the fill drawing, and `brand-` belongs to logos.
     expect(name).not.toMatch(/-(fill|stroke)$|^brand-/);
   }
+});
+
+test('every name is drawn', () => {
+  const missing = names.filter((name) => !existsSync(new URL(`../svg/stroke/${name}.svg`, import.meta.url)));
+  expect(missing).toEqual([]);
 });
