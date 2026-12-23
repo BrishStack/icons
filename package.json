@@ -1,0 +1,123 @@
+{
+  "name": "@brishstack/icons",
+  "version": "0.0.0",
+  "description": "An original icon set in stroke and fill, as SVG, HTML, a custom element and JSX components.",
+  "keywords": [
+    "brishstack",
+    "icons",
+    "svg",
+    "custom-element",
+    "jsx"
+  ],
+  "license": "MIT",
+  "author": "BrishStack",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BrishStack/icons.git"
+  },
+  "homepage": "https://github.com/BrishStack/icons#readme",
+  "bugs": {
+    "url": "https://github.com/BrishStack/icons/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": [
+    "./dist/generated/all.js",
+    "./dist/element.js",
+    "./dist/element-all.js",
+    "./dist/rtl.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./set": {
+      "types": "./dist/generated/set.d.ts",
+      "default": "./dist/generated/set.js"
+    },
+    "./all": {
+      "types": "./dist/generated/all.d.ts",
+      "default": "./dist/generated/all.js"
+    },
+    "./jsx": {
+      "types": "./dist/jsx/index.d.ts",
+      "default": "./dist/jsx/index.js"
+    },
+    "./element": {
+      "types": "./dist/element.d.ts",
+      "default": "./dist/element.js"
+    },
+    "./element-all": {
+      "types": "./dist/element-all.d.ts",
+      "default": "./dist/element-all.js"
+    },
+    "./rtl.css": "./dist/rtl.css",
+    "./sprite.svg": "./dist/sprite.svg",
+    "./svg/*": "./dist/svg/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!dist/.tsbuildinfo"
+  ],
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "test": "npm run generate && vitest run --project node --project dom",
+    "test:browser": "npm run generate && vitest run --project browser",
+    "coverage": "npm run generate && vitest run --coverage --project node --project dom --project \"browser (chromium)\"",
+    "typecheck": "npm run generate && \"${TSC:-tsc}\" --noEmit",
+    "build": "npm run generate -- --assets && \"${TSC:-tsc}\" -p tsconfig.build.json && bsc src --out-dir dist",
+    "size": "node scripts/size.mjs",
+    "preview": "node scripts/preview.mjs",
+    "similarity": "node scripts/similarity.mjs",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "check": "biome check --error-on-warnings .",
+    "check:packed": "node scripts/check-packed.mjs",
+    "changeset": "changeset",
+    "version-packages": "changeset version && node scripts/sync-version.mjs && npm install --package-lock-only"
+  },
+  "peerDependencies": {
+    "@brishstack/js": "0.0.0",
+    "@brishstack/signals": "0.0.0",
+    "@brishstack/web": "0.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@brishstack/js": {
+      "optional": true
+    },
+    "@brishstack/signals": {
+      "optional": true
+    },
+    "@brishstack/web": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@brishstack/compiler": "file:../js/packages/compiler",
+    "@brishstack/js": "file:../js/packages/core",
+    "@brishstack/signals": "file:../js/packages/signals",
+    "@brishstack/tsconfig": "^0.1.1",
+    "@brishstack/web": "file:../js/packages/web",
+    "@changesets/cli": "^3.1.0",
+    "@types/node": "^26.6.12",
+    "@vitest/browser-playwright": "5.1.2",
+    "@vitest/coverage-v8": "5.1.2",
+    "axe-core": "4.14.1",
+    "esbuild": "^0.28.2",
+    "happy-dom": "21.0.4",
+    "playwright": "1.66.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3",
+    "vitest": "5.1.2"
+  }
+}
