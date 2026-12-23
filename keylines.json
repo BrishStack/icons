@@ -10,10 +10,23 @@
     "plus",
     "dashboard",
     "grid",
-    "list-view"
+    "list-view",
+    "edit",
+    "copy",
+    "save",
+    "filter",
+    "sliders",
+    "upload",
+    "download",
+    "share",
+    "send",
+    "external-link",
+    "sort-asc",
+    "sort-desc",
+    "log-out"
   ],
-  "wide": ["folder", "mail", "sidebar-collapse", "sidebar-expand"],
-  "tall": ["trash", "bell", "user", "lock"],
+  "wide": ["folder", "mail", "sidebar-collapse", "sidebar-expand", "link", "eye", "eye-off"],
+  "tall": ["trash", "bell", "user", "lock", "bookmark"],
   "symbol": [
     "chevron-up",
     "chevron-down",
@@ -22,6 +35,10 @@
     "chevrons-left",
     "chevrons-right",
     "chevrons-up-down",
-    "menu"
+    "menu",
+    "check",
+    "close",
+    "more-horizontal",
+    "more-vertical"
   ]
 }
