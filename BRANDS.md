@@ -33,7 +33,7 @@ does not mean every logo in it is CC0. An older version is used where a later on
 | --- | --- | --- | --- |
 | `brand-amex` | American Express Company | Simple Icons 16.41.0 | <https://www.americanexpress.com/us/legal-disclosures/website-rules-and-regulations.html> |
 | `brand-apple` | Apple Inc. | Simple Icons 16.41.0 | <https://www.apple.com/legal/intellectual-property/guidelinesfor3rdparties.html> |
-| `brand-bkash` | bKash Limited | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:BKash_Logo_(bangla).svg); the bird only, outline simplified | <https://www.bkash.com/en/page/terms-and-conditions> |
+| `brand-bkash` | bKash Limited | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:BKash_Logo_(bangla).svg); the bird only, redrawn with straight edges and without its two thinnest folds | <https://www.bkash.com/en/page/terms-and-conditions> |
 | `brand-cloudflare` | Cloudflare, Inc. | Simple Icons 16.41.0 | <https://www.cloudflare.com/trademark/> |
 | `brand-discord` | Discord Inc. | Simple Icons 16.41.0 | <https://discord.com/branding> |
 | `brand-docker` | Docker, Inc. | Simple Icons 16.41.0 | <https://www.docker.com/legal/trademark-guidelines/> |
