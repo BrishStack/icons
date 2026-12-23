@@ -67,6 +67,8 @@ try {
     if (typeof target === 'object') loads(key === './jsx' ? full : plain, entry);
     else if (!key.includes('*')) report(`${entry} exists`, existsSync(join(plain, 'node_modules', name, target)));
   }
+  const bundle = readFileSync(join(plain, 'node_modules', name, 'dist/bundle.js'), 'utf8');
+  report('the bundle needs no other file', !/\b(?:from|import)\s*["']/.test(bundle));
   report('SVG files exist', existsSync(join(plain, 'node_modules', name, 'dist/svg/fill/trash.svg')));
   await alone(plain, `${name}/set`, 'trash');
   await alone(full, `${name}/jsx`, 'TrashIcon');

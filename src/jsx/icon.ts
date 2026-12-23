@@ -1,3 +1,5 @@
+// Keeps the types of `<svg>` props, which come from this package, in the published declarations.
+/// <reference types="@brishstack/web" preserve="true" />
 import { createComponent, mergeProps, type Renderable, splitProps } from '@brishstack/js';
 import type { JSX } from '@brishstack/js/jsx-runtime';
 import { memo } from '@brishstack/signals';
@@ -32,7 +34,15 @@ const ATTRIBUTES = [
 export function Icon(props: IconProps): Renderable {
   const [own, rest] = splitProps(props, ['name', 'icon', 'variant', 'size', 'strokeWidth', 'label', 'flip']);
   const data = memo(() => resolveIcon(own.icon ?? own.name ?? ''));
-  const attributes = memo(() => svgAttributes(data(), own));
+  const attributes = memo(() => {
+    const all = svgAttributes(data(), own);
+    // Named by the svg's own attributes instead of `label`: it must not be hidden then.
+    if (rest['aria-label'] || rest['aria-labelledby']) {
+      delete all['aria-hidden'];
+      all.role = 'img';
+    }
+    return all;
+  });
   const svg = {
     component: 'svg' as const,
     get children() {

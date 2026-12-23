@@ -2,7 +2,7 @@
 
 An original icon set in two styles, stroke and fill. Use it as SVG files, in plain HTML, as a custom element, as SVG text on a server, or as [`@brishstack/js`](https://github.com/BrishStack/js) JSX components. It has no runtime dependencies.
 
-> **Status:** being drawn, and not released. `icons.json` lists every planned name; `npm run generate` prints how many are drawn.
+> **Status:** not released. All 272 icons in `icons.json` are drawn; brand logos are still to come.
 
 ## Use it
 
@@ -20,12 +20,14 @@ A bundler keeps only the icons you import.
 
 ### Custom element
 
+In a page with no build step, load the one file that holds the element and every icon:
+
 ```html
-<script type="module">
-  import '@brishstack/icons/element-all'; // every icon
-</script>
+<script type="module" src="/node_modules/@brishstack/icons/dist/bundle.js"></script>
 <bs-icon name="trash" variant="fill" label="Delete"></bs-icon>
 ```
+
+With a bundler, use `import '@brishstack/icons/element-all'` instead.
 
 To ship only some icons, import `@brishstack/icons/element` and register them yourself:
 
@@ -37,7 +39,7 @@ import { trash, home } from '@brishstack/icons/set';
 registerIcons({ trash, home });
 ```
 
-The element is empty until its script runs. For a page rendered on a server, prefer `renderIcon`.
+A name that is not registered draws an empty icon of the right size, which fills in if it is registered later. The element itself is empty until its script runs. For a page rendered on a server, prefer `renderIcon`.
 
 ### `@brishstack/js` JSX
 
@@ -48,7 +50,7 @@ import { Icon, TrashIcon } from '@brishstack/icons/jsx';
 <Icon name={item().icon} />
 ```
 
-`Icon` draws a registered icon by name, for names that come from data. Register the ones you need as above, or all of them with `import '@brishstack/icons/all'`. Both take any other `<svg>` attribute too. This entry point needs `@brishstack/js`, `@brishstack/signals` and `@brishstack/web`.
+`Icon` draws a registered icon by name, for names that come from data. Register the ones you need as above, before they are drawn, or all of them with `import '@brishstack/icons/all'`. Both take any other `<svg>` attribute too. This entry point needs `@brishstack/js`, `@brishstack/signals` and `@brishstack/web`.
 
 ### SVG files and the sprite
 
@@ -73,11 +75,11 @@ Serve the sprite from the same site as the page: browsers do not load `<use>` fr
 
 Icons take the colour of the text around them.
 
-**Accessibility.** Without a `label` an icon is hidden from screen readers, which is right beside text that says the same thing. An icon alone in a button needs one, on the icon or on the button.
+**Accessibility.** Without a `label` (or, in JSX, an `aria-label`) an icon is hidden from screen readers, which is right beside text that says the same thing. An icon alone in a button needs one, on the icon or on the button.
 
 **Right to left.** Load `@brishstack/icons/rtl.css` once and add `flip` where direction has a meaning, such as a "back" arrow. Icons never turn around by themselves: `align-left` still means left. Safari before 16.4 shows them unflipped.
 
-**Your own icons.** `registerIcon(name, { stroke, fill })` takes shapes as `[tag, attributes]` pairs on a 24 by 24 grid. Anything that is not a plain shape is dropped, so icon data cannot carry a script.
+**Your own icons.** `registerIcon(name, { stroke, fill })` takes shapes as `[tag, attributes]` pairs on a 24 by 24 grid. Only plain shapes with geometry, `fill`, `stroke` and line attributes are kept, with colours as `none`, `currentColor` or hex. The rest, such as `transform`, is dropped, so icon data cannot carry a script.
 
 ## Drawing icons
 
@@ -87,9 +89,9 @@ Each icon is two files, `svg/stroke/<name>.svg` and `svg/fill/<name>.svg`, and e
 
 - 24 by 24 grid, with the painted area inside 2 to 22. Lines are 1.75 wide with round ends and joins; the crisp corner is `stroke-linejoin="miter"`.
 - Each icon fills the size for its kind, listed in `keylines.json`: circle 18, square 17, wide 20 by 15, tall 15 by 20. They then look equal in a row, though they do not measure equal. Symbols such as chevrons may be smaller.
-- Other corners have a radius of 3 on large shapes, 2 on medium ones and 1 on small ones. Dots have a radius of 1.25.
-- At least 1.75 between separate parts, and the same for cuts in fill. The tests measure size and spacing.
-- Fill is the same silhouette made solid, with details cut out. An icon with nothing to fill gets a 2.5 line instead.
+- Other corners have a radius of 3 on large shapes, 2 on medium ones and 1 on small ones. Dots have a radius of 1.25, or up to 1.6 where the dot is a main part of the icon (`more-horizontal`, `rss`).
+- At least 1.75 between separate parts, and the same for cuts in fill. The tests measure the size of both styles and the spacing in stroke; look at the cuts in fill yourself.
+- Fill is the same silhouette made solid, with details cut out. An icon with nothing to fill gets a 2.5 line instead, and so may the main line beside a solid part (`key`, `wand`).
 - When rules conflict: recognisable first, then readable at 16 px, then consistent, then distinctive.
 - Draw from the object. Do not trace or adapt another set.
 

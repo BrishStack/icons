@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Checks the drawings in svg/ and writes src/generated/ from them; with --assets, also dist/svg/,
 // dist/sprite.svg and dist/rtl.css.
-import { copyFileSync, readFileSync } from 'node:fs';
+import { copyFileSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readIcons, writeAssets, writeSources } from './lib/emit.mjs';
@@ -12,6 +12,8 @@ try {
   const icons = readIcons(root, names);
   writeSources(icons, join(root, 'src/generated'));
   if (process.argv.includes('--assets')) {
+    // From nothing, so an icon that was taken out is not published by an old build.
+    rmSync(join(root, 'dist'), { recursive: true, force: true });
     writeAssets(icons, join(root, 'dist'));
     copyFileSync(join(root, 'src/rtl.css'), join(root, 'dist/rtl.css'));
   }

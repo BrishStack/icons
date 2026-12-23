@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 import axe from 'axe-core';
-import { afterEach, expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import '../../src/element.js';
 import '../../src/rtl.css';
 import { heart, home, trash } from '../../src/generated/set.js';
@@ -33,14 +33,29 @@ test('draws its icon and follows its attributes', () => {
 
 test('draws when its icon is registered later, and stops listening once removed', () => {
   const el = show('<bs-icon name="later"></bs-icon>');
-  expect(el.childElementCount).toBe(0);
+  expect(el.querySelector('path')).toBeNull();
   registerIcon('later', heart);
-  expect(el.childElementCount).toBe(1);
+  expect(el.querySelector('path')).not.toBeNull();
   el.remove();
   registerIcon('later', { stroke: [], fill: [] });
   expect(el.querySelector('path')).not.toBeNull();
   document.body.append(el);
   expect(el.querySelector('path')).toBeNull();
+});
+
+test('an unknown name keeps its space and its label, and warns once if it stays unknown', async () => {
+  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+  const el = show('<button><bs-icon name="trsh" label="Delete" size="40"></bs-icon></button>');
+  expect(el.getBoundingClientRect().width).toBe(40);
+  expect(el.firstElementChild!.getAttribute('aria-label')).toBe('Delete');
+  expect(warn).not.toHaveBeenCalled();
+  await vi.waitFor(() => expect(warn).toHaveBeenCalledTimes(1), 3000);
+  warn.mockRestore();
+});
+
+test('empty and broken attributes count as not given', () => {
+  const el = show('<bs-icon name="trash" size="" stroke-width="abc"></bs-icon>');
+  expect(el.firstElementChild!.isEqualNode(createIcon(trash))).toBe(true);
 });
 
 test('a second copy of the module does not throw', async () => {

@@ -1,11 +1,16 @@
 import { readFileSync } from 'node:fs';
+import { createComponent } from '@brishstack/js';
+import { render } from '@brishstack/web';
 import { expect, test } from 'vitest';
 // @ts-expect-error A build script, without types.
 import { drawings, sprite } from '../scripts/lib/emit.mjs';
+import '../src/element-all.js';
+import * as generated from '../src/generated/components.js';
 import * as set from '../src/generated/set.js';
 import { createIcon, type IconData, renderIcon } from '../src/index.js';
 
 const parse = (text: string) => new DOMParser().parseFromString(text, 'image/svg+xml').documentElement;
+const components = new Map(Object.entries(generated));
 const shapes = (el: Element) =>
   [...el.children].map((child) => [
     child.localName,
@@ -25,5 +30,13 @@ test.each(Object.entries(set) as [string, IconData][])('%s is the same drawing i
     expect(shapes(symbols.children[variant === 'stroke' ? 0 : 1]!)).toEqual(source);
     expect(shapes(parse(renderIcon(data, { variant })))).toEqual(source);
     expect(shapes(createIcon(data, { variant }))).toEqual(source);
+    const page = document.createElement('div');
+    document.body.replaceChildren(page);
+    const component = `${key.replace(/Icon$/, '').replace(/^./, (c) => c.toUpperCase())}Icon`;
+    const dispose = render(() => createComponent(components.get(component)!, { variant }), page);
+    expect(shapes(page.querySelector('svg')!)).toEqual(source);
+    dispose();
+    page.innerHTML = `<bs-icon name="${name}" variant="${variant}"></bs-icon>`;
+    expect(shapes(page.querySelector('svg')!)).toEqual(source);
   }
 });

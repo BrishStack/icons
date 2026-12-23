@@ -43,6 +43,12 @@ test('name, variant and label stay live', () => {
   same(svg, createIcon(heart, { size: 20, variant: 'fill' }));
 });
 
+test('an aria-label of its own names the icon', () => {
+  const svg = show(() => <TrashIcon aria-label="Delete" />);
+  expect([svg.getAttribute('role'), svg.getAttribute('aria-label')]).toEqual(['img', 'Delete']);
+  expect(svg.hasAttribute('aria-hidden')).toBe(false);
+});
+
 test("the svg element's own props reach it", () => {
   let clicks = 0;
   let el: SVGSVGElement | undefined;

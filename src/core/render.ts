@@ -5,7 +5,9 @@ export const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
 
 /** The attributes of the `<svg>` around an icon, in one place for every way of drawing it. */
 export function svgAttributes(icon: IconData | undefined, options: IconOptions): Record<string, string> {
-  const size = String(options.size ?? '1em');
+  // An empty value, as templates often write, is no value.
+  const size = String(options.size ?? '') || '1em';
+  const strokeWidth = Number(options.strokeWidth ?? Number.NaN);
   const attributes: Record<string, string> = { viewBox: '0 0 24 24', width: size, height: size };
   const brand = icon !== undefined && 'brand' in icon;
   if (brand || options.variant === 'fill') {
@@ -13,7 +15,7 @@ export function svgAttributes(icon: IconData | undefined, options: IconOptions):
   } else {
     attributes.fill = 'none';
     attributes.stroke = 'currentColor';
-    attributes['stroke-width'] = String(options.strokeWidth ?? 1.75);
+    attributes['stroke-width'] = String(Number.isFinite(strokeWidth) ? strokeWidth : 1.75);
   }
   if (!brand) {
     attributes['stroke-linecap'] = 'round';

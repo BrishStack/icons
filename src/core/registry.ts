@@ -54,7 +54,8 @@ export function resolveIcon(icon: IconData | string): IconData | undefined {
   if (icon && typeof icon === 'object') return icon;
   const data = registry.get(icon);
   const name = String(icon);
-  if (!data && !warned.has(name)) {
+  // shortcut: only the first 100 names, so a server that draws names from data does not collect them for ever.
+  if (!data && !warned.has(name) && warned.size < 100) {
     warned.add(name);
     console.warn(`@brishstack/icons: no icon is registered as "${name}".`);
   }

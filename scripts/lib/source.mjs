@@ -32,7 +32,7 @@ export function parseIcon(text, { variant, file }) {
   const fail = (reason) => {
     throw new Error(`${file}: ${reason}`);
   };
-  const lines = text.trimEnd().split('\n');
+  const lines = text.trimEnd().split(/\r?\n/);
   if (lines[0] !== ROOTS[variant]) fail(`the root element must be exactly ${ROOTS[variant]}`);
   if (lines.at(-1) !== '</svg>') fail('the last line must be </svg>');
   const decimals = variant === 'brand' ? 3 : 2;
