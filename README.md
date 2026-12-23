@@ -81,7 +81,7 @@ Icons take the colour of the text around them.
 
 **Your own icons.** `registerIcon(name, { stroke, fill })` takes shapes as `[tag, attributes]` pairs on a 24 by 24 grid. Only plain shapes with geometry, `fill`, `stroke` and line attributes are kept, with colours as `none`, `currentColor` or hex. The rest, such as `transform`, is dropped, so icon data cannot carry a script.
 
-**Brand logos.** None are included. We read the published terms of 32 companies, and found none that clearly lets a package like this one pass its logo on. If your app may show a logo, take the owner's file and register it: `registerIcon('brand-acme', { brand: [['path', { d: '…' }]] })`. A logo has one drawing, so `variant` and `strokeWidth` do not change it. Colours can be fixed with a hex `fill`.
+**Brand logos.** None are included. We looked into 32 well-known logos and found no published terms that clearly let a package like this one pass them on. If your app may show a logo, take the owner's file and register it: `registerIcon('brand-acme', { brand: [['path', { d: '…' }]] })`. A logo has one drawing, so `variant` and `strokeWidth` do not change it. Colours can be fixed with a hex `fill`.
 
 ## Drawing icons
 
