@@ -67,6 +67,7 @@
   "files": [
     "dist",
     "src",
+    "BRANDS.md",
     "!dist/.tsbuildinfo",
     "!dist/bundle.js.map"
   ],

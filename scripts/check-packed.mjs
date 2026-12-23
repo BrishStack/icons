@@ -69,6 +69,10 @@ try {
   }
   const bundle = readFileSync(join(plain, 'node_modules', name, 'dist/bundle.js'), 'utf8');
   report('the bundle needs no other file', !/\b(?:from|import)\s*["']/.test(bundle));
+  report(
+    'the notices are included',
+    ['LICENSE', 'BRANDS.md'].every((file) => existsSync(join(plain, 'node_modules', name, file))),
+  );
   report('SVG files exist', existsSync(join(plain, 'node_modules', name, 'dist/svg/fill/trash.svg')));
   await alone(plain, `${name}/set`, 'trash');
   await alone(full, `${name}/jsx`, 'TrashIcon');

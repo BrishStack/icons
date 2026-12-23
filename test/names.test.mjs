@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 
 const sets = JSON.parse(readFileSync(new URL('../icons.json', import.meta.url), 'utf8'));
@@ -21,4 +21,12 @@ test('every name can be a file, a sprite id and an export', () => {
 test('every name is drawn', () => {
   const missing = names.filter((name) => !existsSync(new URL(`../svg/stroke/${name}.svg`, import.meta.url)));
   expect(missing).toEqual([]);
+});
+
+test('BRANDS.md records every logo, and only logos that are here', () => {
+  const files = readdirSync(new URL('../svg/brand/', import.meta.url)).map((file) => `brand-${file.slice(0, -4)}`);
+  const text = readFileSync(new URL('../BRANDS.md', import.meta.url), 'utf8');
+  const recorded = [...text.matchAll(/^\| `(brand-[a-z-]+)` \|/gm)].map((match) => match[1]);
+  expect(recorded.sort()).toEqual(files.sort());
+  expect(files).toHaveLength(32);
 });

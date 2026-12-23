@@ -10,7 +10,8 @@ const SIZES: Record<string, [width: number, height: number]> = {
   wide: [20, 15],
   tall: [15, 20],
 };
-const names = listIcons().filter((name) => !name.startsWith('brand-'));
+const isLogo = (name: string) => name.startsWith('brand-');
+const names = listIcons().filter((name) => !isLogo(name));
 const PIXELS = 480;
 
 /** The box around what is painted, on the 24 grid. */
@@ -103,4 +104,13 @@ test.each(names)('%s fits the grid, its keyline and the spacing', async (name) =
     expect(Math.abs(solid[side] - line[side]), `fill and stroke reach the same ${side}`).toBeLessThanOrEqual(1.1);
   }
   expect(smallestGap(getIcon(name)!), 'space between parts').toBeGreaterThanOrEqual(1.72);
+});
+
+test.each(listIcons().filter(isLogo))('%s is centred and as large as the icons around it', async (name) => {
+  const { left, top, right, bottom } = await painted(name, 'fill');
+  expect(Math.min(left, top)).toBeGreaterThanOrEqual(1.94);
+  expect(Math.max(right, bottom)).toBeLessThanOrEqual(22.06);
+  expect(Math.max(right - left, bottom - top)).toBeGreaterThanOrEqual(17.8);
+  expect(Math.abs(left + right - 24)).toBeLessThanOrEqual(0.15);
+  expect(Math.abs(top + bottom - 24)).toBeLessThanOrEqual(0.15);
 });

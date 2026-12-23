@@ -1,8 +1,8 @@
 # @brishstack/icons
 
-An original icon set in two styles, stroke and fill. Use it as SVG files, in plain HTML, as a custom element, as SVG text on a server, or as [`@brishstack/js`](https://github.com/BrishStack/js) JSX components. It has no runtime dependencies.
+An original icon set in two styles, stroke and fill, with common brand logos. Use it as SVG files, in plain HTML, as a custom element, as SVG text on a server, or as [`@brishstack/js`](https://github.com/BrishStack/js) JSX components. It has no runtime dependencies.
 
-> **Status:** not released. All 272 icons in `icons.json` are drawn.
+> **Status:** not released. All 272 icons and 32 brand logos are in place.
 
 ## Use it
 
@@ -81,7 +81,7 @@ Icons take the colour of the text around them.
 
 **Your own icons.** `registerIcon(name, { stroke, fill })` takes shapes as `[tag, attributes]` pairs on a 24 by 24 grid. Only plain shapes with geometry, `fill`, `stroke` and line attributes are kept, with colours as `none`, `currentColor` or hex. The rest, such as `transform`, is dropped, so icon data cannot carry a script.
 
-**Brand logos.** None are included. We looked into 32 well-known logos and found no published terms that clearly let a package like this one pass them on. If your app may show a logo, take the owner's file and register it: `registerIcon('brand-acme', { brand: [['path', { d: '…' }]] })`. A logo has one drawing, so `variant` and `strokeWidth` do not change it. Colours can be fixed with a hex `fill`.
+**Brand logos.** 32 logos are named `brand-*`: `brand-github` in `<bs-icon>` and the sprite, `brandGithub` in `/set`, `BrandGithubIcon` in `/jsx`, and `svg/brand/github.svg`. A logo has one drawing in one colour, so `variant` and `strokeWidth` do not change it. The logos belong to their owners and the MIT license does not cover them: read [BRANDS.md](BRANDS.md) before you use one. To add another, use `registerIcon('brand-acme', { brand: [['path', { d: '…' }]] })`.
 
 ## Drawing icons
 
@@ -104,4 +104,4 @@ npm run similarity -- trash home   # the closest icons in six other sets, to jud
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) for the code and our own icons. The `brand-*` logos are not covered: they belong to their owners, who do not endorse this package. See [BRANDS.md](BRANDS.md).

@@ -22,12 +22,14 @@ test.each(Object.entries(set) as [string, IconData][])('%s is the same drawing i
   const name = kebab(key);
   const symbols = parse(sprite([{ name, data }]));
   for (const variant of ['stroke', 'fill'] as const) {
-    if (!('stroke' in data)) continue;
-    const source = shapes(parse(readFileSync(`svg/${variant}/${name}.svg`, 'utf8')));
+    // A logo has one drawing, whatever the variant.
+    const file = 'brand' in data ? `brand/${name.slice('brand-'.length)}` : `${variant}/${name}`;
+    const index = 'brand' in data || variant === 'stroke' ? 0 : 1;
+    const source = shapes(parse(readFileSync(`svg/${file}.svg`, 'utf8')));
     expect(source.length).toBeGreaterThan(0);
-    const { root, shapes: text } = drawings([{ name, data }])[variant === 'stroke' ? 0 : 1];
+    const { root, shapes: text } = drawings([{ name, data }])[index];
     expect(shapes(parse(`${root}${text}</svg>`))).toEqual(source);
-    expect(shapes(symbols.children[variant === 'stroke' ? 0 : 1]!)).toEqual(source);
+    expect(shapes(symbols.children[index]!)).toEqual(source);
     expect(shapes(parse(renderIcon(data, { variant })))).toEqual(source);
     expect(shapes(createIcon(data, { variant }))).toEqual(source);
     const page = document.createElement('div');
