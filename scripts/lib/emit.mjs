@@ -77,7 +77,7 @@ const shapes = (nodes) =>
   });
 
 /** Each drawing, with its id in the sprite, its file under dist/svg/ and the root its source has. */
-const drawings = (icons) =>
+export const drawings = (icons) =>
   icons.flatMap(({ name, data }) =>
     Object.entries(data).map(([variant, nodes]) => ({
       id: variant === 'fill' ? `${name}-fill` : name,

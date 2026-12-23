@@ -92,6 +92,7 @@ jobs:
           cd ../js && npm ci
       - run: npm ci
       - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npm run generate
       - run: npx vitest run --project "browser (${{ matrix.browser }})"
 
   check:

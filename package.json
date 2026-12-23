@@ -70,7 +70,7 @@
     "test:browser": "npm run generate && vitest run --project browser",
     "coverage": "npm run generate && vitest run --coverage --project node --project dom --project \"browser (chromium)\"",
     "typecheck": "npm run generate && \"${TSC:-tsc}\" --noEmit",
-    "build": "npm run generate -- --assets && \"${TSC:-tsc}\" -p tsconfig.build.json && bsc src --out-dir dist",
+    "build": "npm run generate -- --assets && \"${TSC:-tsc}\" -p tsconfig.build.json",
     "size": "node scripts/size.mjs",
     "preview": "node scripts/preview.mjs",
     "similarity": "node scripts/similarity.mjs",

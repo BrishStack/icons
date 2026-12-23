@@ -7,7 +7,7 @@
   },
   "files": {
     // Markdown is written by hand: tables and wrapping are kept as authored.
-    "includes": ["**", "!!**/dist", "!!**/coverage", "!**/*.md"]
+    "includes": ["**", "!!**/dist", "!!**/coverage", "!**/*.md", "!svg", "!preview.html"]
   },
   "formatter": {
     "enabled": true,
