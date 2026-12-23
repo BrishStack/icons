@@ -12,10 +12,18 @@ export const ROOTS = {
 const TAGS = new Set(['path', 'circle', 'rect', 'line', 'polyline', 'polygon', 'ellipse']);
 const GEOMETRY = new Set('d cx cy r rx ry x y width height x1 y1 x2 y2 points'.split(' '));
 const drawn = /^(none|currentColor)$/;
+// The crisp corner: the one join that is not round.
+const join = /^miter$/;
 // What each kind of file may paint with, besides what its root says.
 const PAINT = {
-  stroke: { fill: drawn, stroke: drawn },
-  fill: { fill: drawn, stroke: drawn, 'stroke-width': /^(1\.75|2\.5)$/, 'fill-rule': /^evenodd$/ },
+  stroke: { fill: drawn, stroke: drawn, 'stroke-linejoin': join },
+  fill: {
+    fill: drawn,
+    stroke: drawn,
+    'stroke-width': /^(1\.75|2\.5)$/,
+    'fill-rule': /^evenodd$/,
+    'stroke-linejoin': join,
+  },
   brand: { fill: /^(none|currentColor|#[0-9a-f]{6})$/, 'fill-rule': /^evenodd$/ },
 };
 

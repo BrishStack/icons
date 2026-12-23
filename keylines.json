@@ -1,0 +1,27 @@
+{
+  "circle": ["search", "settings", "heart", "refresh", "layers"],
+  "square": [
+    "home",
+    "calendar",
+    "arrow-up",
+    "arrow-down",
+    "arrow-left",
+    "arrow-right",
+    "plus",
+    "dashboard",
+    "grid",
+    "list-view"
+  ],
+  "wide": ["folder", "mail", "sidebar-collapse", "sidebar-expand"],
+  "tall": ["trash", "bell", "user", "lock"],
+  "symbol": [
+    "chevron-up",
+    "chevron-down",
+    "chevron-left",
+    "chevron-right",
+    "chevrons-left",
+    "chevrons-right",
+    "chevrons-up-down",
+    "menu"
+  ]
+}

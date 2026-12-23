@@ -19,6 +19,7 @@ const SETS = {
   '@tabler/icons': 'icons/outline',
   heroicons: '24/outline',
   '@phosphor-icons/core': 'assets/regular',
+  '@iconify-json/iconamoon': 'svg',
 };
 // Same-named icons of Feather and Lucide, which grew out of Feather, score 0.90 (median); those of
 // Feather and Tabler, drawn apart, 0.72; the best match under another name, 0.67.
@@ -26,10 +27,20 @@ const FLAG = 0.85;
 const PIXELS = 96;
 
 const cache = join(tmpdir(), 'brishstack-icons-similarity');
-if (!existsSync(join(cache, 'node_modules', 'heroicons'))) {
+if (Object.keys(SETS).some((set) => !existsSync(join(cache, 'node_modules', set)))) {
   mkdirSync(cache, { recursive: true });
   writeFileSync(join(cache, 'package.json'), '{"private":true}');
   execFileSync('npm', ['install', '--no-audit', '--no-fund', '--ignore-scripts', ...Object.keys(SETS)], { cwd: cache });
+}
+// IconaMoon comes as one JSON file.
+const moon = join(cache, 'node_modules/@iconify-json/iconamoon');
+if (!existsSync(join(moon, 'svg'))) {
+  mkdirSync(join(moon, 'svg'));
+  for (const [name, { body }] of Object.entries(JSON.parse(readFileSync(join(moon, 'icons.json'), 'utf8')).icons)) {
+    if (/-(bold|duotone|fill|light|thin)$/.test(name)) continue;
+    const text = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">${body}</svg>`;
+    writeFileSync(join(moon, 'svg', `${name}.svg`), text);
+  }
 }
 
 const browser = await chromium.launch();
@@ -98,7 +109,7 @@ try {
     });
     closest.sort((a, b) => b.score - a.score);
     const text = closest.map(
-      (c) => `${c.score.toFixed(2)} ${c.set.replace(/^@|\/.*$|-(icons|static)$/g, '')}:${c.name}`,
+      (c) => `${c.score.toFixed(2)} ${c.set.replace(/^@iconify-json\/|^@|\/.*$|-(icons|static)$/g, '')}:${c.name}`,
     );
     console.log(`${closest[0].score >= FLAG ? 'CHECK' : '     '} ${name.padEnd(20)} ${text.join('   ')}`);
   });
