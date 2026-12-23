@@ -2,7 +2,7 @@
 
 An original icon set in two styles, stroke and fill. Use it as SVG files, in plain HTML, as a custom element, as SVG text on a server, or as [`@brishstack/js`](https://github.com/BrishStack/js) JSX components. It has no runtime dependencies.
 
-> **Status:** not released. All 272 icons in `icons.json` are drawn; brand logos are still to come.
+> **Status:** not released. All 272 icons in `icons.json` are drawn.
 
 ## Use it
 
@@ -80,6 +80,8 @@ Icons take the colour of the text around them.
 **Right to left.** Load `@brishstack/icons/rtl.css` once and add `flip` where direction has a meaning, such as a "back" arrow. Icons never turn around by themselves: `align-left` still means left. Safari before 16.4 shows them unflipped.
 
 **Your own icons.** `registerIcon(name, { stroke, fill })` takes shapes as `[tag, attributes]` pairs on a 24 by 24 grid. Only plain shapes with geometry, `fill`, `stroke` and line attributes are kept, with colours as `none`, `currentColor` or hex. The rest, such as `transform`, is dropped, so icon data cannot carry a script.
+
+**Brand logos.** None are included. We read the published terms of 32 companies, and found none that clearly lets a package like this one pass its logo on. If your app may show a logo, take the owner's file and register it: `registerIcon('brand-acme', { brand: [['path', { d: '…' }]] })`. A logo has one drawing, so `variant` and `strokeWidth` do not change it. Colours can be fixed with a hex `fill`.
 
 ## Drawing icons
 
