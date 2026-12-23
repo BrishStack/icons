@@ -9,20 +9,26 @@ those companies: a link to a profile, a sign-in button, a payment method it acce
   permission from them to give you. Showing a logo here implies no connection with its owner.
 - **Check the owner's rules before you use a logo.** Some allow only certain uses, and some ask for written
   permission first. The table links to the rules we know of. You are responsible for your use.
-- **Use a logo only for the company it belongs to**, never as your own logo or app icon, and do not redraw it.
+- **Use a logo only for the company it belongs to**, never as your own logo or app icon.
 
 ## What we changed
 
-Each logo is in one colour, which follows the text, and is scaled to match the size of the other icons.
-Some owners do not allow their logo in another colour: black or white is the safest. Where the table says
-"only", the lettering or small details are left out, because they cannot be read at icon size.
+Every logo is in one colour, which follows the text, is scaled to match the other icons, and has two versions:
+
+- **Fill** is the logo's own solid shape. Logos made of thin lines have a solid version that we made: `figma`,
+  `instagram`, `threads`, `whatsapp`, `wordpress` and `x`. `visa` is set in a card, and `reddit` is the head only.
+- **Stroke** is our own line drawing of the logo. It is not an official version.
+
+Many owners do not allow their logo to be redrawn or recoloured. Where that matters, use fill in black or
+white, or the owner's own file. Where the table says "only", lettering or small details are left out, because
+they cannot be read at icon size.
 
 ## Where the shapes come from
 
 Most are from [Simple Icons](https://simpleicons.org), a collection released under CC0 1.0. It says that this
 does not mean every logo in it is CC0. An older version is used where a later one no longer has the logo.
 
-| Icon | Owner | Shape from | Owner's rules |
+| Icon | Owner | Fill shape from | Owner's rules |
 | --- | --- | --- | --- |
 | `brand-amex` | American Express Company | Simple Icons 16.41.0 | <https://www.americanexpress.com/us/legal-disclosures/website-rules-and-regulations.html> |
 | `brand-apple` | Apple Inc. | Simple Icons 16.41.0 | <https://www.apple.com/legal/intellectual-property/guidelinesfor3rdparties.html> |

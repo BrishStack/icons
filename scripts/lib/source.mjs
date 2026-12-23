@@ -6,7 +6,6 @@ const round = 'stroke-linecap="round" stroke-linejoin="round"';
 export const ROOTS = {
   stroke: `${open} fill="none" stroke="currentColor" stroke-width="1.75" ${round}>`,
   fill: `${open} fill="currentColor" ${round}>`,
-  brand: `${open} fill="currentColor">`,
 };
 
 const TAGS = new Set(['path', 'circle', 'rect', 'line', 'polyline', 'polygon', 'ellipse']);
@@ -24,7 +23,6 @@ const PAINT = {
     'fill-rule': /^evenodd$/,
     'stroke-linejoin': join,
   },
-  brand: { fill: /^(none|currentColor|#[0-9a-f]{6})$/, 'fill-rule': /^evenodd$/ },
 };
 
 /** The shapes of one file, as `[tag, attributes]` pairs. Throws, naming the file, when it breaks a rule. */
@@ -35,7 +33,6 @@ export function parseIcon(text, { variant, file }) {
   const lines = text.trimEnd().split(/\r?\n/);
   if (lines[0] !== ROOTS[variant]) fail(`the root element must be exactly ${ROOTS[variant]}`);
   if (lines.at(-1) !== '</svg>') fail('the last line must be </svg>');
-  const decimals = variant === 'brand' ? 3 : 2;
   const nodes = lines.slice(1, -1).map((line, i) => {
     const [, tag, rest] = /^\s*<([\w-]+)((?:\s+[\w:-]+="[^"<>&]*")*)\s*\/>$/.exec(line) ?? [];
     if (!tag) fail(`line ${i + 2} is not one self-closed shape`);
@@ -44,7 +41,7 @@ export function parseIcon(text, { variant, file }) {
     for (const [, name, value] of rest.matchAll(/([\w:-]+)="([^"]*)"/g)) {
       const paint = PAINT[variant][name];
       if (paint ? !paint.test(value) : !GEOMETRY.has(name)) fail(`${name}="${value}" is not allowed`);
-      if (!paint && new RegExp(`\\.\\d{${decimals + 1}}`).test(value)) fail(`${name} has over ${decimals} decimals`);
+      if (!paint && /\.\d{3}/.test(value)) fail(`${name} has over 2 decimals`);
       attributes[name] = value;
     }
     return [tag, attributes];

@@ -17,8 +17,7 @@ try {
     writeAssets(icons, join(root, 'dist'));
     copyFileSync(join(root, 'src/rtl.css'), join(root, 'dist/rtl.css'));
   }
-  const logos = icons.filter(({ data }) => 'brand' in data).length;
-  console.log(`${icons.length - logos} of ${names.length} icons drawn, ${logos} logos`);
+  console.log(`${icons.length} of ${names.length} icons drawn`);
 } catch (error) {
   console.error(error.message);
   process.exit(1);

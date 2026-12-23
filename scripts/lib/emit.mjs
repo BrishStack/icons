@@ -10,7 +10,7 @@ const camel = (name) => name.replace(/-(\w)/g, (_, letter) => letter.toUpperCase
 export const exportName = (name) => (RESERVED.has(name) ? `${name}Icon` : camel(name));
 export const componentName = (name) => `${camel(`-${name}`)}Icon`;
 
-/** Every icon drawn so far, as `{ name, data: { stroke, fill } | { brand } }`, in the order of `names`. */
+/** Every icon drawn so far, as `{ name, data: { stroke, fill } }`, in the order of `names`. */
 export function readIcons(root, names) {
   const files = Object.fromEntries(
     Object.keys(ROOTS).map((variant) => {
@@ -29,12 +29,9 @@ export function readIcons(root, names) {
       if (!files[variant].has(name)) throw new Error(`${name} has no ${variant} drawing`);
     }
   }
-  return [
-    ...names
-      .filter((name) => files.stroke.has(name))
-      .map((name) => ({ name, data: { stroke: read('stroke', name), fill: read('fill', name) } })),
-    ...[...files.brand].sort().map((name) => ({ name: `brand-${name}`, data: { brand: read('brand', name) } })),
-  ];
+  return names
+    .filter((name) => files.stroke.has(name))
+    .map((name) => ({ name, data: { stroke: read('stroke', name), fill: read('fill', name) } }));
 }
 
 /** Writes the TypeScript sources, replacing the folder. */
@@ -81,13 +78,13 @@ export const drawings = (icons) =>
   icons.flatMap(({ name, data }) =>
     Object.entries(data).map(([variant, nodes]) => ({
       id: variant === 'fill' ? `${name}-fill` : name,
-      file: `${variant}/${variant === 'brand' ? name.slice('brand-'.length) : name}.svg`,
+      file: `${variant}/${name}.svg`,
       root: ROOTS[variant],
       shapes: shapes(nodes).join(''),
     })),
   );
 
-/** Every drawing as a `<symbol>`: `trash`, `trash-fill`, `brand-github`. */
+/** Every drawing as a `<symbol>`: `trash`, `trash-fill`. */
 export function sprite(icons) {
   const symbols = drawings(icons).map(({ id, root, shapes }) => {
     const attributes = root.slice('<svg xmlns="http://www.w3.org/2000/svg"'.length, -1);

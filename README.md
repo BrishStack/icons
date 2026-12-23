@@ -81,7 +81,7 @@ Icons take the colour of the text around them.
 
 **Your own icons.** `registerIcon(name, { stroke, fill })` takes shapes as `[tag, attributes]` pairs on a 24 by 24 grid. Only plain shapes with geometry, `fill`, `stroke` and line attributes are kept, with colours as `none`, `currentColor` or hex. The rest, such as `transform`, is dropped, so icon data cannot carry a script.
 
-**Brand logos.** 32 logos are named `brand-*`: `brand-github` in `<bs-icon>` and the sprite, `brandGithub` in `/set`, `BrandGithubIcon` in `/jsx`, and `svg/brand/github.svg`. A logo has one drawing in one colour, so `variant` and `strokeWidth` do not change it. The logos belong to their owners and the MIT license does not cover them: read [BRANDS.md](BRANDS.md) before you use one. To add another, use `registerIcon('brand-acme', { brand: [['path', { d: '…' }]] })`.
+**Brand logos.** 32 logos are named `brand-*`, such as `brand-github` or `BrandGithubIcon`, and work like every other icon, in stroke and fill. Fill is the logo's own solid shape, or a solid version of a logo made of thin lines; stroke is our line drawing of it. The logos belong to their owners and the MIT license does not cover them: read [BRANDS.md](BRANDS.md) before you use one.
 
 ## Drawing icons
 
@@ -96,6 +96,7 @@ Each icon is two files, `svg/stroke/<name>.svg` and `svg/fill/<name>.svg`, and e
 - Fill is the same silhouette made solid, with details cut out. An icon with nothing to fill gets a 2.5 line instead, and so may the main line beside a solid part (`key`, `wand`).
 - When rules conflict: recognisable first, then readable at 16 px, then consistent, then distinctive.
 - Draw from the object. Do not trace or adapt another set.
+- Logos keep their owner's shape and proportions, so they have no crisp corner and may have less space between parts.
 
 ```sh
 npm run preview -- trash home      # preview.html, large and at real sizes

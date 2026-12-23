@@ -13,7 +13,6 @@ test('reads the shapes of each kind of file', () => {
   ]);
   expect(parse('fill', '<path d="M4 4h16" fill="none" stroke="currentColor" stroke-width="2.5"/>')).toHaveLength(1);
   expect(parse('stroke', '<path d="M4 4h16v16" stroke-linejoin="miter"/>')).toHaveLength(1);
-  expect(parse('brand', '<path d="M4.123 4h16z" fill="#1877f2"/>')).toHaveLength(1);
 });
 
 test.each([
@@ -34,7 +33,7 @@ test.each([
   ['another join', 'stroke', ['<path d="M4 4h1" stroke-linejoin="bevel"/>'], /linejoin/],
   ['too many decimals', 'stroke', ['<path d="M10.123 4h1"/>'], /decimals/],
   ['a colour', 'stroke', ['<path d="M4 4h1" fill="red"/>'], /fill/],
-  ['a fixed colour outside logos', 'fill', ['<path d="M4 4h1" fill="#fff"/>'], /fill/],
+  ['a fixed colour', 'fill', ['<path d="M4 4h1" fill="#fff"/>'], /fill/],
   ['no shapes', 'stroke', [], /empty/],
   ['text that is not a shape', 'stroke', ['hello'], /line 2/],
 ])('refuses %s', (_, variant, content, reason) => {

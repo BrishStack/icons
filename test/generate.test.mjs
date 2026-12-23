@@ -11,7 +11,7 @@ const file = (variant, name, shape = '<path d="M4 4h16"/>') =>
 
 beforeEach(() => {
   root = mkdtempSync(join(tmpdir(), 'icons-'));
-  for (const variant of ['stroke', 'fill', 'brand']) mkdirSync(join(root, 'svg', variant), { recursive: true });
+  for (const variant of ['stroke', 'fill']) mkdirSync(join(root, 'svg', variant), { recursive: true });
 });
 afterEach(() => rmSync(root, { recursive: true, force: true }));
 
@@ -32,25 +32,23 @@ test('an icon needs both variants and a name from the list', () => {
 });
 
 test('writes the same sources every time, and removes what is gone', () => {
-  for (const name of ['trash', 'function']) for (const variant of ['stroke', 'fill']) file(variant, name);
-  file('brand', 'github');
+  for (const name of ['trash', 'function', 'user-plus']) for (const variant of ['stroke', 'fill']) file(variant, name);
   const out = join(root, 'generated');
   const read = (path) => readFileSync(join(out, path), 'utf8');
-  writeSources(readIcons(root, ['trash', 'function']), out);
+  writeSources(readIcons(root, ['trash', 'function', 'user-plus']), out);
   const first = read('set.ts');
   expect(first).toContain("export { functionIcon } from './icons/function.js';");
-  expect(first).toContain("export { brandGithub } from './icons/brand-github.js';");
+  expect(first).toContain("export { userPlus } from './icons/user-plus.js';");
   expect(read('icons/trash.ts')).toContain('export const trash: IconData = {');
-  writeSources(readIcons(root, ['trash', 'function']), out);
+  writeSources(readIcons(root, ['trash', 'function', 'user-plus']), out);
   expect(read('set.ts')).toBe(first);
-  rmSync(join(root, 'svg/brand/github.svg'));
-  writeSources(readIcons(root, ['trash', 'function']), out);
-  expect(() => read('icons/brand-github.ts')).toThrow();
+  for (const variant of ['stroke', 'fill']) rmSync(join(root, 'svg', variant, 'user-plus.svg'));
+  writeSources(readIcons(root, ['trash', 'function', 'user-plus']), out);
+  expect(() => read('icons/user-plus.ts')).toThrow();
 });
 
 test('the sprite has one symbol for each drawing', () => {
   for (const variant of ['stroke', 'fill']) file(variant, 'trash');
-  file('brand', 'github');
   const text = sprite(readIcons(root, ['trash']));
-  expect([...text.matchAll(/<symbol id="([^"]+)"/g)].map((m) => m[1])).toEqual(['trash', 'trash-fill', 'brand-github']);
+  expect([...text.matchAll(/<symbol id="([^"]+)"/g)].map((m) => m[1])).toEqual(['trash', 'trash-fill']);
 });

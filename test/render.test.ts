@@ -2,7 +2,6 @@ import { expect, test, vi } from 'vitest';
 import { type IconData, renderIcon } from '../src/index.js';
 
 const icon: IconData = { stroke: [['path', { d: 'M4 4h16' }]], fill: [['path', { d: 'M4 4h16z' }]] };
-const logo: IconData = { brand: [['path', { d: 'M1 1h1z' }]] };
 
 test('draws the stroke variant, sized to the text and hidden from screen readers', () => {
   expect(renderIcon(icon)).toBe(
@@ -28,11 +27,6 @@ test('a label names the icon, escaped', () => {
   const svg = renderIcon(icon, { label: 'A "b" <c> & d' });
   expect(svg).toContain('role="img" aria-label="A &quot;b&quot; &lt;c&gt; &amp; d"');
   expect(svg).not.toContain('aria-hidden');
-});
-
-test('a logo has one drawing', () => {
-  expect(renderIcon(logo, { variant: 'fill', strokeWidth: 3 })).toBe(renderIcon(logo));
-  expect(renderIcon(logo)).not.toContain('stroke');
 });
 
 test('an unknown name is an empty icon, and warns once', () => {

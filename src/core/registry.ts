@@ -28,10 +28,7 @@ const warned = new Set<string>();
 /** Add an icon under a name, or replace it. Anything in it that is not a plain shape is dropped. */
 export function registerIcon(name: string, data: IconData): void {
   if (!name || !data || typeof data !== 'object') return;
-  registry.set(
-    name,
-    'brand' in data ? { brand: safeNodes(data.brand) } : { stroke: safeNodes(data.stroke), fill: safeNodes(data.fill) },
-  );
+  registry.set(name, { stroke: safeNodes(data.stroke), fill: safeNodes(data.fill) });
   for (const listener of listeners) listener(name);
 }
 
@@ -65,5 +62,5 @@ export function resolveIcon(icon: IconData | string): IconData | undefined {
 /** The shapes to draw. */
 export function iconNodes(icon: IconData | undefined, variant: IconVariant | undefined): readonly IconNode[] {
   if (!icon) return [];
-  return safeNodes('brand' in icon ? icon.brand : variant === 'fill' ? icon.fill : icon.stroke);
+  return safeNodes(variant === 'fill' ? icon.fill : icon.stroke);
 }

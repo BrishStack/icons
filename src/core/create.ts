@@ -11,7 +11,7 @@ function element(tag: string, attributes: Readonly<Record<string, string | numbe
 /** An icon as a DOM element. Nothing is parsed, so it works under a strict content security policy. */
 export function createIcon(icon: IconData | string, options: IconOptions = {}): SVGSVGElement {
   const data = resolveIcon(icon);
-  const svg = element('svg', svgAttributes(data, options)) as SVGSVGElement;
+  const svg = element('svg', svgAttributes(options)) as SVGSVGElement;
   svg.append(...iconNodes(data, options.variant).map(([tag, attributes]) => element(tag, attributes)));
   return svg;
 }

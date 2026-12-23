@@ -3,15 +3,16 @@ export type IconTag = 'path' | 'circle' | 'rect' | 'line' | 'polyline' | 'polygo
 /** One shape of an icon. */
 export type IconNode = readonly [tag: IconTag, attributes: Readonly<Record<string, string | number>>];
 
-/** An icon in its two styles, or a logo, which has one drawing. All on a 24 by 24 grid. */
-export type IconData =
-  | { readonly stroke: readonly IconNode[]; readonly fill: readonly IconNode[] }
-  | { readonly brand: readonly IconNode[] };
+/** An icon in its two styles, on a 24 by 24 grid. */
+export interface IconData {
+  readonly stroke: readonly IconNode[];
+  readonly fill: readonly IconNode[];
+}
 
 export type IconVariant = 'stroke' | 'fill';
 
 export interface IconOptions {
-  /** Default `'stroke'`. Logos have one drawing and ignore it. */
+  /** Default `'stroke'`. */
   variant?: IconVariant | undefined;
   /** Width and height: a number of pixels or a CSS length. Default `'1em'`, the size of the text around it. */
   size?: number | string | undefined;

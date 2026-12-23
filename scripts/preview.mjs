@@ -21,8 +21,7 @@ const draw = (icon, size) =>
   drawings([icon]).map(
     ({ root, shapes }) => `${root.slice(0, -1)} width="${size}" height="${size}" aria-hidden="true">${shapes}</svg>`,
   );
-const row = (size, variant) =>
-  `<div class="row">${icons.map((icon) => draw(icon, size)[variant] ?? '').join('')}</div>`;
+const row = (size, variant) => `<div class="row">${icons.map((icon) => draw(icon, size)[variant]).join('')}</div>`;
 const sizes = [16, 20, 24]
   .map(
     (size) =>

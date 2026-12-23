@@ -41,7 +41,26 @@
     "target",
     "umbrella",
     "cloud-rain",
-    "snowflake"
+    "snowflake",
+    "brand-apple",
+    "brand-bkash",
+    "brand-facebook",
+    "brand-github",
+    "brand-gitlab",
+    "brand-google",
+    "brand-messenger",
+    "brand-nagad",
+    "brand-paypal",
+    "brand-pinterest",
+    "brand-reddit",
+    "brand-rocket-pay",
+    "brand-slack",
+    "brand-telegram",
+    "brand-threads",
+    "brand-tiktok",
+    "brand-whatsapp",
+    "brand-wordpress",
+    "brand-x"
   ],
   "square": [
     "home",
@@ -159,7 +178,12 @@
     "magnet",
     "coffee",
     "trophy",
-    "leaf"
+    "leaf",
+    "brand-amex",
+    "brand-instagram",
+    "brand-linkedin",
+    "brand-microsoft",
+    "brand-npm"
   ],
   "wide": [
     "folder",
@@ -205,7 +229,13 @@
     "battery",
     "briefcase",
     "graduation-cap",
-    "wind"
+    "wind",
+    "brand-cloudflare",
+    "brand-discord",
+    "brand-docker",
+    "brand-mastercard",
+    "brand-visa",
+    "brand-youtube"
   ],
   "tall": [
     "trash",
@@ -249,7 +279,9 @@
     "lightbulb",
     "building",
     "droplet",
-    "flame"
+    "flame",
+    "brand-figma",
+    "brand-stripe"
   ],
   "symbol": [
     "chevron-up",

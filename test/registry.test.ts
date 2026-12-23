@@ -8,12 +8,12 @@ test('registers, lists and replaces icons', () => {
   const heard: string[] = [];
   const stop = onRegister((name) => heard.push(name));
   registerIcon('one', line);
-  registerIcons({ two: line, one: { brand: [['circle', { r: 2 }]] } });
+  registerIcons({ two: line, one: { stroke: [['circle', { r: 2 }]], fill: [] } });
   stop();
   registerIcon('three', line);
   expect(heard).toEqual(['one', 'two', 'one']);
   expect(listIcons()).toEqual(['one', 'two', 'three']);
-  expect(getIcon('one')).toEqual({ brand: [['circle', { r: 2 }]] });
+  expect(getIcon('one')).toEqual({ stroke: [['circle', { r: 2 }]], fill: [] });
   expect(hasIcon('two')).toBe(true);
 });
 

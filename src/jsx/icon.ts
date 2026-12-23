@@ -35,7 +35,7 @@ export function Icon(props: IconProps): Renderable {
   const [own, rest] = splitProps(props, ['name', 'icon', 'variant', 'size', 'strokeWidth', 'label', 'flip']);
   const data = memo(() => resolveIcon(own.icon ?? own.name ?? ''));
   const attributes = memo(() => {
-    const all = svgAttributes(data(), own);
+    const all = svgAttributes(own);
     // Named by the svg's own attributes instead of `label`: it must not be hidden then.
     if (rest['aria-label'] || rest['aria-labelledby']) {
       delete all['aria-hidden'];
