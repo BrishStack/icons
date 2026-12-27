@@ -2,7 +2,7 @@
 
 An original icon set in two styles, stroke and fill, with common brand logos. Use it as SVG files, in plain HTML, as a custom element, as SVG text on a server, or as [`@brishstack/js`](https://github.com/BrishStack/js) JSX components. It has no runtime dependencies.
 
-> **Status:** not released. All 272 icons and 32 brand logos are in place.
+> **Status:** not released. All 304 icons and 32 brand logos are in place.
 
 ## Use it
 

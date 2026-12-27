@@ -4,10 +4,10 @@ import { expect, test } from 'vitest';
 const sets = JSON.parse(readFileSync(new URL('../icons.json', import.meta.url), 'utf8'));
 const names = Object.values(sets).flat();
 
-test('272 icons in 17 sets and 32 logos, each once', () => {
-  expect(Object.keys(sets)).toHaveLength(18);
-  expect(names).toHaveLength(304);
-  expect(new Set(names).size).toBe(304);
+test('304 icons in 18 sets and 32 logos, each once', () => {
+  expect(Object.keys(sets)).toHaveLength(19);
+  expect(names).toHaveLength(336);
+  expect(new Set(names).size).toBe(336);
 });
 
 test('every name can be a file, a sprite id and an export', () => {
