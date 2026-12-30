@@ -103,6 +103,13 @@ npm run preview -- trash home      # preview.html, large and at real sizes
 npm run similarity -- trash home   # the closest icons in six other sets, to judge by eye
 ```
 
+## Help and versions
+
+- [Help and feedback](https://github.com/BrishStack/.github/blob/main/SUPPORT.md): tell us how it went, also when nothing broke
+- [Versions](https://github.com/BrishStack/.github/blob/main/VERSIONING.md), [compatibility](https://github.com/BrishStack/.github/blob/main/COMPATIBILITY.md) and the [roadmap](https://github.com/BrishStack/.github/blob/main/ROADMAP.md)
+- [Security](https://github.com/BrishStack/.github/blob/main/SECURITY.md): report a problem in private
+- [Contributing](https://github.com/BrishStack/.github/blob/main/CONTRIBUTING.md) and [who decides](https://github.com/BrishStack/.github/blob/main/GOVERNANCE.md)
+
 ## License
 
 [MIT](LICENSE) for the code and our own icons. The `brand-*` logos are not covered: they belong to their owners, who do not endorse this package. See [BRANDS.md](BRANDS.md).
