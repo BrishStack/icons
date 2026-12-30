@@ -8,5 +8,5 @@ import { TrashIcon } from '../src/jsx/index.js';
 test('a server writes the same icon', () => {
   const html = renderToString(() => createComponent(TrashIcon, { size: 20, variant: 'fill', label: 'Delete' }));
   const expected = renderIcon(trash, { size: 20, variant: 'fill', label: 'Delete' });
-  expect(html.replace(/<!--.*?-->| data-h\w+="[^"]*"/g, '')).toBe(expected.replace(/ xmlns="[^"]*"/, ''));
+  expect(html.replace(/<!--.*?-->| data-h\w+(="[^"]*")?/g, '')).toBe(expected.replace(/ xmlns="[^"]*"/, ''));
 });
