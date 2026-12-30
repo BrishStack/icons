@@ -62,12 +62,14 @@
     "./rtl.css": "./dist/rtl.css",
     "./sprite.svg": "./dist/sprite.svg",
     "./svg/*": "./dist/svg/*",
+    "./icons.json": "./icons.json",
     "./package.json": "./package.json"
   },
   "files": [
     "dist",
     "src",
     "BRANDS.md",
+    "icons.json",
     "!dist/.tsbuildinfo",
     "!dist/bundle.js.map"
   ],
