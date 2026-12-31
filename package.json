@@ -1,6 +1,6 @@
 {
   "name": "@brishstack/icons",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "An original icon set in stroke and fill, as SVG, HTML, a custom element and JSX components.",
   "keywords": [
     "brishstack",
@@ -91,9 +91,9 @@
     "version-packages": "changeset version && node scripts/sync-version.mjs && npm install --package-lock-only"
   },
   "peerDependencies": {
-    "@brishstack/js": ">=0.0.0 <1.0.0",
-    "@brishstack/signals": ">=0.0.0 <1.0.0",
-    "@brishstack/web": ">=0.0.0 <1.0.0"
+    "@brishstack/js": "^0.1.0",
+    "@brishstack/signals": "^0.1.0",
+    "@brishstack/web": "^0.1.0"
   },
   "peerDependenciesMeta": {
     "@brishstack/js": {
