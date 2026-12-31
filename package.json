@@ -1,6 +1,6 @@
 {
   "name": "@brishstack/icons",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "An original icon set in stroke and fill, as SVG, HTML, a custom element and JSX components.",
   "keywords": [
     "brishstack",
@@ -112,11 +112,11 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
-    "@brishstack/compiler": "file:../js/packages/compiler",
-    "@brishstack/js": "file:../js/packages/core",
-    "@brishstack/signals": "file:../js/packages/signals",
+    "@brishstack/compiler": "^0.1.0",
+    "@brishstack/js": "^0.1.0",
+    "@brishstack/signals": "^0.1.0",
     "@brishstack/tsconfig": "^0.1.1",
-    "@brishstack/web": "file:../js/packages/web",
+    "@brishstack/web": "^0.1.0",
     "@changesets/cli": "^3.1.0",
     "@types/node": "^26.6.12",
     "@vitest/browser-playwright": "5.1.2",

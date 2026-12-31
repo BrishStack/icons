@@ -58,7 +58,7 @@ try {
     temp,
     readdirSync(temp).find((file) => file.endsWith('.tgz')),
   );
-  const js = ['signals', 'core', 'web'].map((folder) => join(root, '../js/packages', folder));
+  const js = ['signals', 'js', 'web'].map((part) => `@brishstack/${part}@^0.1.0`);
   const [plain, full] = await Promise.all([project('plain', [tarball]), project('full', [tarball, ...js])]);
   report('installs no other package', !existsSync(join(plain, 'node_modules/@brishstack/js')));
 
