@@ -1,6 +1,6 @@
 {
   "name": "@brishstack/icons",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "An original icon set in stroke and fill, as SVG, HTML, a custom element and JSX components.",
   "keywords": [
     "brishstack",

@@ -1,5 +1,11 @@
 # @brishstack/icons
 
+## 0.1.2
+
+### Patch Changes
+
+- 14f12a0: A shorter README, with the guides at https://icons.brishstack.com.
+
 ## 0.1.1
 
 ### Patch Changes
